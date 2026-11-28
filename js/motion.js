@@ -67,16 +67,16 @@
         duration: .8
       }, .18);
     const entrances = [];
-    const reveal = (container, targets, options = {}, start = 'top 92%') => {
+    const reveal = (container, targets, options = {}, start = 'top 105%') => {
       const { x = 0, y = () => small() ? 16 : 28, scale = 1, ...timing } = options;
       const animation = gsap.fromTo(targets, { x, y, scale, opacity: 0 }, {
         x: 0,
         y: 0,
         scale: 1,
         opacity: 1,
-        duration: 1.25,
-        stagger: .12,
-        ease: 'power1.out',
+        duration: .85,
+        stagger: .2,
+        ease: 'power2.out',
         ...timing,
         scrollTrigger: {
           trigger: container,
@@ -89,7 +89,16 @@
     };
     document.querySelectorAll('.section-heading').forEach(el => {
       if (el.closest('.projects')) return;
-      reveal(el, el.children, { stagger: .14 });
+      if (el.closest('.process')) {
+        reveal(el, el.children, {
+          y: () => small() ? 10 : 16,
+          duration: 1.15,
+          stagger: .28,
+          ease: 'sine.out'
+        });
+      } else {
+        reveal(el, el.children, { stagger: .22 });
+      }
     });
     const projects = Array.from(document.querySelectorAll('.project'));
     projects.forEach((project, index) => {
@@ -100,14 +109,14 @@
         x: () => small() ? 0 : fromLeft ? -22 : 22,
         y: () => small() ? 18 : 26,
         scale: .98,
-        duration: 1.45
-      }, 'top 90%');
+        duration: 1
+      }, 'top 105%');
       reveal(project, details, {
         y: () => small() ? 12 : 18,
-        duration: 1.15,
-        stagger: .11,
-        delay: .18
-      }, 'top 90%');
+        duration: .85,
+        stagger: .2,
+        delay: .1
+      }, 'top 105%');
     });
     media.add('(min-width: 701px)', () => {
       const visuals = projects.map(project => project.querySelector('.project-visual'));
@@ -138,29 +147,39 @@
       x: () => small() ? 0 : -28,
       y: () => small() ? 18 : 0,
       scale: .985,
-      duration: 1.45
+      duration: 1
     });
     reveal(document.querySelector('.about-copy'), '.about-copy > *', {
       x: () => small() ? 0 : 22,
-      y: () => small() ? 16 : 0,
-      stagger: .13
+      y: () => small() ? 10 : 0,
+      duration: 1.15,
+      stagger: .28,
+      ease: 'sine.out'
     });
-    media.add('(min-width: 701px)', () => {
-      reveal(document.querySelector('.process-grid'), '.process-grid > div > *', {
-        y: 23,
-        stagger: .22,
-        duration: 1
-      }, 'top 85%');
+    reveal(document.querySelector('.process-grid'), '.process-grid > div', {
+      y: () => small() ? 10 : 16,
+      duration: 1.15,
+      stagger: .3,
+      ease: 'sine.out'
     });
-    media.add('(max-width: 700px)', () => {
-      document.querySelectorAll('.process-grid > div').forEach(step => {
-        reveal(step, step.children, { y: 15, stagger: .16, duration: 1 });
-      });
+    reveal(document.querySelector('.contact-top'), '.contact-top > *', {
+      y: () => small() ? 10 : 16,
+      duration: 1.15,
+      stagger: .28,
+      ease: 'sine.out'
     });
-    reveal(document.querySelector('.contact-top'), '.contact-top > *', { stagger: .13 });
-    reveal(document.querySelector('.contact h2'), '.contact h2', { y: () => small() ? 20 : 38, duration: 1.45 });
-    reveal(document.querySelector('.contact-bottom'), '.contact-bottom > *', { stagger: .13 });
-    reveal(document.querySelector('.footer'), '.footer > *', { y: 12, stagger: .1 });
+    reveal(document.querySelector('.contact h2'), '.contact h2', {
+      y: () => small() ? 10 : 16,
+      duration: 1.15,
+      ease: 'sine.out'
+    });
+    reveal(document.querySelector('.contact-bottom'), '.contact-bottom > *', {
+      y: () => small() ? 10 : 16,
+      duration: 1.15,
+      stagger: .3,
+      ease: 'sine.out'
+    });
+    reveal(document.querySelector('.footer'), '.footer > *', { y: 12, stagger: .18 });
 
     gsap.to('.orb-scene', {
       y: () => small() ? 14 : 48,
@@ -212,7 +231,7 @@
     writeCode(codeProgress.value);
     const processStar = document.querySelector('.process-star');
     const flyingStar = processStar.cloneNode(true);
-    flyingStar.style.cssText = 'position:absolute;left:0;top:0;display:block;width:max-content;margin:0;opacity:1;visibility:visible;color:var(--pink);pointer-events:none;z-index:30;will-change:transform';
+    flyingStar.style.cssText = 'position:absolute;left:0;top:0;display:block;width:max-content;margin:0;opacity:0;visibility:hidden;color:var(--pink);pointer-events:none;z-index:30;will-change:transform';
     document.body.appendChild(flyingStar);
     processStar.style.visibility = 'hidden';
     const aboutSection = document.querySelector('.about');
@@ -248,23 +267,16 @@
       const y = starStart.y + (starEnd.y - starStart.y) * progress;
       flyingStar.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${120 * progress - 25}deg)`;
     };
-    const starProgress = { value: 0 };
+    const starProgress = { value: 1 };
     measureStar();
-    const starAnimation = gsap.to(starProgress, {
-      value: 1,
-      ease: 'none',
-      onUpdate: () => moveStar(starProgress.value),
-      scrollTrigger: {
-        trigger: codeCard,
-        start: 'top 78%',
-        endTrigger: '.process',
-        end: 'top 20%',
-        scrub: .6,
-        invalidateOnRefresh: true,
-        onRefresh: () => measureStar()
-      }
-    });
     moveStar(starProgress.value);
+    const starVisibility = ScrollTrigger.create({
+      trigger: processStar,
+      start: 'top 102%',
+      onEnter: () => gsap.set(flyingStar, { autoAlpha: 1 }),
+      onLeaveBack: () => gsap.set(flyingStar, { autoAlpha: 0 }),
+      onRefresh: () => measureStar()
+    });
     const contactProgress = { value: 0 };
     const moveStarToContact = progress => {
       if (progress === 0 && starProgress.value < .999) return;
@@ -304,7 +316,7 @@
       sectionTransition.scrollTrigger?.kill();
       sectionTransition.kill();
       codeAnimation.kill();
-      starAnimation.kill();
+      starVisibility.kill();
       contactStarAnimation.kill();
       flyingStar.remove();
       processStar.style.visibility = '';

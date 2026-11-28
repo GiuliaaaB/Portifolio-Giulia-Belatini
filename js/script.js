@@ -74,7 +74,7 @@
   const startMotion = () => {
     if (reducedMotion.matches) return;
     Promise.all([loadScript('vendor/gsap.min.js'), loadScript('vendor/ScrollTrigger.min.js')])
-      .then(() => loadScript('motion.js?v=20260924-1'))
+      .then(() => loadScript('motion.js?v=20261128-10'))
       .catch(() => { /* Content remains visible if optional animation scripts fail. */ });
   };
   // Give the initial render and essential controls priority over decorative motion.

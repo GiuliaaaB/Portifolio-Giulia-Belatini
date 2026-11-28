@@ -959,3 +959,45 @@ body:not(.case-page) .header.is-scrolled{
   }
 }
 
+/* Tipografia mais leve para a abertura, a faixa em movimento e os tÃ­tulos. */
+.hero h1{font-size:clamp(46px,5.4vw,88px)}
+.ticker span{font-size:13px}
+h2{font-size:clamp(32px,3.8vw,60px)}
+.contact h2{font-size:clamp(48px,7vw,100px)}
+.orb{width:230px;height:230px}
+.orb>span{font-size:88px;letter-spacing:-10px}
+.orb-star{font-size:55px}
+@media(max-width:700px){.hero h1{font-size:clamp(40px,9.5vw,66px)}.ticker span{font-size:11px}h2{font-size:36px}.contact h2{font-size:clamp(44px,9.5vw,66px)}.orb{width:180px;height:180px}.orb>span{font-size:72px;letter-spacing:-9px}.orb-star{font-size:46px}}
+/* Redução consistente das frases principais em qualquer tamanho de tela. */
+.hero h1{font-size:clamp(38px,4.8vw,76px)}
+.projects .section-heading h2,.contact h2{font-size:clamp(40px,6vw,84px)}
+@media(max-width:700px){.hero h1{font-size:clamp(36px,8.8vw,58px)}.projects .section-heading h2{font-size:32px}.contact h2{font-size:clamp(38px,8vw,58px)}}
+/* Frases principais menores, preservando os limites por viewport. */
+.hero h1{font-size:clamp(32px,4vw,64px)}
+.projects .section-heading h2{font-size:clamp(28px,3vw,46px)}
+@media(max-width:700px){.hero h1{font-size:clamp(30px,7.5vw,48px)}.projects .section-heading h2{font-size:28px}}
+/* Hero headline and orb reduced further at every viewport size. */
+.hero h1{font-size:clamp(28px,3.4vw,54px)}
+.orb{width:190px;height:190px}
+.orb>span{font-size:72px;letter-spacing:-8px}
+.orb-star{font-size:44px}
+.orbit{width:330px;height:140px}
+.orbit-two{width:290px;height:200px}
+.orbit-three{width:320px;height:175px}
+@media(max-width:1050px){.hero h1{font-size:clamp(27px,4vw,44px)}.orb{width:165px;height:165px}.orb>span{font-size:62px;letter-spacing:-7px}.orb-star{font-size:38px}.orbit{width:285px;height:120px}.orbit-two{width:250px;height:170px}.orbit-three{width:275px;height:150px}}
+@media(max-width:700px){.hero h1{font-size:clamp(26px,6.5vw,40px)}.orb{width:140px;height:140px}.orb>span{font-size:52px;letter-spacing:-6px}.orb-star{font-size:32px}.orbit{width:245px;height:100px}.orbit-two{width:215px;height:145px}.orbit-three{width:235px;height:125px}}
+/* Slightly smaller hero typography, skill chips and orb at every viewport. */
+.hero h1{font-size:clamp(26px,3.2vw,48px)}
+.hero-skills>span{font-size:11px;padding:5px 9px}
+.hero-bottom p{font-size:clamp(18px,1.6vw,23px)}
+.orb{width:174px;height:174px}
+.orb>span{font-size:66px;letter-spacing:-7px}
+.orb-star{font-size:40px}
+.orbit{width:305px;height:130px}
+.orbit-two{width:270px;height:185px}
+.orbit-three{width:295px;height:160px}
+@media(max-width:1050px){.hero h1{font-size:clamp(25px,3.7vw,40px)}.orb{width:150px;height:150px}.orb>span{font-size:56px;letter-spacing:-6px}.orb-star{font-size:35px}.orbit{width:265px;height:112px}.orbit-two{width:230px;height:155px}.orbit-three{width:255px;height:138px}}
+@media(max-width:700px){.hero h1{font-size:clamp(24px,6vw,36px)}.hero-skills>span{font-size:12px;padding:5px 9px}.hero-bottom p{font-size:clamp(16px,4.4vw,18px)}.orb{width:128px;height:128px}.orb>span{font-size:48px;letter-spacing:-5px}.orb-star{font-size:30px}.orbit{width:225px;height:92px}.orbit-two{width:195px;height:132px}.orbit-three{width:215px;height:114px}}
+/* Technology tags in the hero: increase readability on all screen sizes. */
+.hero-skills>span{font-size:13px;padding:6px 11px}
+@media(max-width:700px){.hero-skills>span{font-size:14px;padding:7px 12px}}
